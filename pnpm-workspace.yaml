@@ -8,8 +8,5 @@ allowBuilds:
   spawn-sync: true
   unrs-resolver: true
 
-minimumReleaseAgeExclude:
-  - '@codemirror/view@6.44.3'
-
 onlyBuiltDependencies:
   - "."

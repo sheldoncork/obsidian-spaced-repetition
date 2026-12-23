@@ -143,6 +143,22 @@ export class UIPreferencesPage extends SettingsPage {
             })
             .addSetting((setting: Setting) => {
                 setting
+                    .setName(t("HIDE_SCHEDULING_COMMENTS_IN_LIVE_PREVIEW"))
+                    .setDesc(t("HIDE_SCHEDULING_COMMENTS_IN_LIVE_PREVIEW_DESC"))
+                    .addToggle((toggle) =>
+                        toggle
+                            .setValue(
+                                this.settingsManager.settings.hideSchedulingCommentsInLivePreview,
+                            )
+                            .onChange(async (value) => {
+                                this.settingsManager.settings.hideSchedulingCommentsInLivePreview =
+                                    value;
+                                await this.settingsManager.save();
+                            }),
+                    );
+            })
+            .addSetting((setting: Setting) => {
+                setting
                     .setName(t("CARD_MODAL_HEIGHT_PERCENT"))
                     .setDesc(t("CARD_MODAL_SIZE_PERCENT_DESC"))
                     .addExtraButton((button) => {
@@ -304,19 +320,6 @@ export class UIPreferencesPage extends SettingsPage {
                             .onChange(async (value) => {
                                 this.settingsManager.settings.initiallyExpandAllSubdecksInTree =
                                     value;
-                                await this.settingsManager.save();
-                            }),
-                    );
-            })
-            .addSetting((setting: Setting) => {
-                setting
-                    .setName(t("REMEMBER_DECK_TREE_STATE"))
-                    .setDesc(t("REMEMBER_DECK_TREE_STATE_DESC"))
-                    .addToggle((toggle) =>
-                        toggle
-                            .setValue(this.settingsManager.settings.rememberDeckTreeState)
-                            .onChange(async (value) => {
-                                this.settingsManager.settings.rememberDeckTreeState = value;
                                 await this.settingsManager.save();
                             }),
                     );
